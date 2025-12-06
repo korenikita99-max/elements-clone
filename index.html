@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELEMENTIS | A Lifestyle Revolution</title>
+    
+    <style>
+       
+        :root {
+            font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            font-weight: 400;
+            
+           
+            --primary-color: #5A7F73; 
+            --text-color: #333333;    
+            --header-color: #FFFFFF;  
+            --background-dark: #1C2022; 
+            --background-light: #F8F8F8; 
+            --background-footer: #15181A; 
+            --background-semi-transparent: rgba(28, 32, 34, 0.85); 
+            --card-background: #FFFFFF; 
+
+            background-color: var(--background-light);
+            color: var(--text-color);
+        }
+
+        
+        body { margin: 0; min-width: 320px; padding-top: 4rem; font-size: 1.1rem; }
+        
+        a { font-weight: 500; color: var(--primary-color); text-decoration: none; transition: color 0.25s; }
+        a:hover { color: #7a9c91; }
+
+      
+        h2, h3 { font-weight: 600; line-height: 1.15; color: #1C2022; letter-spacing: -0.02em; }
+        h2 { font-size: 1.8rem; }
+        h3 { font-size: 1.3rem; }
+
+       
+        .hero-content h1, .hero-content hgroup p, .hero-content .pillars-list span {
+            color: var(--header-color);
+        }
+        h1 { font-size: 3rem; margin-top: 0; }
+        .hero-content p {
+            font-size: 1.25rem; line-height: 1.6;
+        }
+
+       
+        .section { padding: 4rem 0; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 1rem; }
+        .divider { border: none; border-top: 1px solid rgba(0, 0, 0, 0.05); margin: 2rem 0; }
+        
+        
+        button, .cta-button {
+            border-radius: 8px; border: 1px solid transparent; padding: 0.6em 1.2em;
+            font-size: 1em; font-weight: 500; cursor: pointer;
+            transition: background-color 0.25s, border-color 0.25s;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .submit-button, .cta-button {
+            background-color: var(--primary-color); color: #fff; border: none;
+        }
+        .submit-button:hover, .cta-button:hover {
+            background-color: #7a9c91;
+        }
+        .text-button {
+            background-color: transparent; border: 1px solid #1C2022; color: #1C2022; padding: 0.8em 1.5em;
+        }
+
+        
+        .pillars-list {
+            display: flex; flex-direction: column; gap: 0.5rem;
+            text-transform: uppercase; letter-spacing: 3px; font-size: 0.85rem; font-weight: 500;
+            opacity: 0.9; margin: 0 0 1rem 0;
+        }
+
+        
+        .hero-section {
+            
+            background-color: #2e3538; 
+            
+           
+            background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.4)), url('https://picsum.photos/id/111/1600/1000'); 
+            
+            background-size: cover;
+            background-position: center;
+            height: 90vh; 
+            padding-top: 0; 
+            display: flex;
+            align-items: center;
+            
+           
+            background-attachment: fixed; 
+           
+        }
+
+        .hero-content {
+            padding: 2rem;
+            max-width: 800px;
+            text-align: left;
+            margin-left: 0; 
+        }
+        
+        
+        .header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 1rem 0;
+            background-color: var(--background-semi-transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 600; letter-spacing: 2px; color: var(--header-color); }
+        .nav-menu { display: none; }
+        .cta-button { display: none; }
+        .menu-toggle { display: block; font-size: 1.5rem; background: none; border: none; color: var(--header-color); }
+
+
+        
+        .innovation-description {
+            max-width: 450px;
+            margin-right: 2rem;
+        }
+
+        .innovation-grid {
+            display: grid;
+            gap: 2rem;
+        }
+        .innovation-card {
+            background-color: var(--card-background);
+            padding: 0; /* Remove padding here */
+            border-radius: 8px;
+            overflow: hidden; /* Ensure image corners are rounded */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .innovation-card-content {
+            padding: 1.5rem;
+        }
+
+        .innovation-card-image {
+            position: relative;
+        }
+        .innovation-number {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: rgba(255, 255, 255, 0.85);
+            color: #1C2022;
+            padding: 0.5rem 1rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-bottom-right-radius: 8px;
+        }
+
+        .innovation-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .card-arrows {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            justify-content: flex-start;
+        }
+        .card-arrows button {
+            background-color: #E0E0E0;
+            color: #1C2022;
+            font-size: 1.2rem;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        /* Join the Club Section */
+        .join-club-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .join-club-form-wrapper {
+            background-color: var(--card-background);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-input-group {
+            border: 1px solid #ccc;
+            padding: 0.8em 1em;
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .form-input-group input {
+            border: none;
+            background: none;
+            width: 100%;
+            font-size: 1rem;
+        }
+        .form-input-group input:focus {
+            outline: none;
+        }
+        .form-input-group::before {
+            content: '\25A1'; /* Placeholder Icon */
+            color: #555;
+            margin-right: 0.5rem;
+        }
+        .explore-button {
+            width: 100%;
+        }
+
+
+       
+        .footer { padding-top: 3rem; background-color: var(--background-footer); color: var(--text-color); }
+        .footer a { color: var(--text-color); }
+        .footer a:hover { color: var(--primary-color); }
+        .footer h3 { color: var(--header-color); }
+        .footer-grid { flex-direction: column; gap: 2rem; padding-bottom: 3rem; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 3rem; }
+        .footer-grid ul { list-style: none; padding: 0; line-height: 1.8; }
+        .copyright { text-align: center; padding: 1rem 0; font-size: 0.9rem; margin-top: 0; color: rgba(255, 255, 255, 0.6); }
+        .copyright a { color: rgba(255, 255, 255, 0.8); }
+
+        
+       
+        @media (min-width: 768px) {
+            body { padding-top: 4.5rem; }
+            .hero-section { height: 100vh; }
+            .hero-content { padding: 4rem; }
+            h1 { font-size: 4rem; } 
+
+            .menu-toggle { display: none; }
+            .nav-menu, .cta-button { display: block; }
+            .header-content { justify-content: space-between; gap: 2rem; }
+            .nav-menu { flex-grow: 0; margin-left: auto; }
+            .nav-list { display: flex; justify-content: center; gap: 2.5rem; }
+            .pillars-list { flex-direction: row; justify-content: flex-start; gap: 1.5rem; font-size: 1rem; }
+            
+            /* 2-column layout for side-by-side content */
+            .innovation-section-content {
+                display: flex;
+                gap: 4rem;
+            }
+            .innovation-grid { 
+                grid-template-columns: repeat(2, 1fr); 
+                flex-grow: 1;
+            }
+            .innovation-description {
+                flex-shrink: 0;
+            }
+
+            /* Join the Club Grid */
+            .join-club-grid {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-start;
+            }
+            .embrace-nature {
+                flex: 1;
+                max-width: 45%;
+            }
+            .join-club-form-wrapper {
+                flex: 1;
+                max-width: 45%;
+            }
+            
+            .footer-grid { flex-direction: row; justify-content: space-between; gap: 3rem; }
+        }
+        
+        /* Max Desktop */
+        @media (min-width: 1024px) {
+            .section { padding: 8rem 0; }
+            .container { padding: 0 2rem; }
+            .header { padding: 0.8rem 0; }
+        }
+        @media (min-width: 1400px) {
+            .container { max-width: 1400px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content container">
+            <a href="#" class="logo">ELEMENTIS</a>
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Destinations</a></li>
+                    <li><a href="#">Community</a></li>
+                    <li><a href="#">The Story</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" aria-label="Toggle Navigation">☰</button>
+            <div class="mobile-overlay-menu">
+                <p>Mobile overlay menu</p>
+                <p>Menu options</p>
+                <p>Additional Links</p>
+                <p>Explore resorts and residences.</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container hero-content">
+                <p class="pillars-list">
+                    <span>Wellness</span> • 
+                    <span>Innovation</span> • 
+                    <span>Nature</span> • 
+                    <span>Community</span>
+                </p>
+                <hgroup>
+                    <h1>A lifestyle revolution for a sustainable, fulfilling future</h1>
+                </hgroup>
+                <p>Elementis brings together integrative wellness, innovative building technologies, and nature-forward design to create resorts and residences that elevate everyday life.</p>
+                <button class="submit-button">Learn More</button>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Wellness Sanctuary</h2>
+                <p>Personalized wellness brings innovation. Our integrative approaches, inventive amenities, and comfortable residences support well-being.</p>
+                <p class="section-subtitle">Innovation section</p>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="section innovation-section">
+            <div class="container innovation-section-content">
+                <div class="innovation-description">
+                    <h2>Innovation</h2>
+                    <p>Personalized wellness meets integrative approaches, materials, and human experience, delivering calm spaces with light and air quality that support well-being.</p>
+                    <button class="text-button">View Details</button>
+                </div>
+                
+                <div class="innovation-grid">
+                    
+                    <div class="innovation-card">
+                        <div class="innovation-card-image">
+                            <img src="https://picsum.photos/id/117/400/250" alt="Culture texture">
+                            <span class="innovation-number">01</span>
+                        </div>
+                        <div class="innovation-card-content">
+                            <h3>Culture</h3>
+                            <p>We foster innovation, collaboration, and care for people and nature.</p>
+                        </div>
+                    </div>
+
+                    <div class="innovation-card">
+                        <div class="innovation-card-image">
+                            <img src="https://picsum.photos/id/123/400/250" alt="Technology building">
+                            <span class="innovation-number">02</span>
+                        </div>
+                        <div class="innovation-card-content">
+                            <h3>Technology</h3>
+                            <p>We focus on smart systems for efficiency, comfort, and ecological balance.</p>
+                            <div class="card-arrows">
+                                <button>←</button>
+                                <button>→</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="section join-club">
+            <div class="container join-club-grid">
+                
+                <div class="embrace-nature">
+                    <p class="section-subtitle">Innovation section</p>
+                    <h2>Embrace Nature</h2>
+                    <p>Experience the untouched beauty surrounding our resorts and residences.</p>
+                    <button class="text-button">Explore Residences</button>
+                </div>
+
+                <div class="join-club-form-wrapper">
+                    <h2>Join the club</h2>
+                    <form>
+                        <div class="form-input-group">
+                            <input type="text" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-input-group">
+                            <input type="email" placeholder="Email Address" required>
+                        </div>
+                        <button type="submit" class="submit-button explore-button">Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="contact-info">
+                <h3>Contact</h3>
+                <p>hello@elementis.example</p>
+                <p>+91 99999 99999</p>
+            </div>
+
+            <div class="sitemap">
+                <h3>Sitemap</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Destinations</a></li>
+                    <li><a href="#">Community</a></li>
+                    <li><a href="#">The Story</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright container">
+            <p>© 2025 ELEMENTIS | <a href="#">Policies</a> • <a href="#">Terms</a></p>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mobileOverlay = document.querySelector('.mobile-overlay-menu');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                alert('Mobile Menu Opened'); 
+            });
+        }
+    </script>
+</body>
+</html>
